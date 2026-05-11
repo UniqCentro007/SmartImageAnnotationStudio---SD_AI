@@ -56,23 +56,32 @@ A web-based image annotation tool powered by Meta's Segment Anything Model (SAM)
 
 ## Running the Application
 
-### Start the Backend
+### Single Server (Recommended)
 
-From the root directory:
+The application can run as a single server serving both frontend and backend:
+
 ```bash
-uvicorn app:app --host 0.0.0.0 --port 8000 --reload
+uvicorn app:app --host 0.0.0.0 --port 8000
 ```
 
-The API will be available at `http://localhost:8000`
+The full application will be available at `http://localhost:8000`
 
-### Start the Frontend
+### Separate Development Servers
 
-From the `react-frontend` directory:
-```bash
-npm start
-```
+For development with hot reloading:
 
-The frontend will be available at `http://localhost:3000`
+1. Start the Backend:
+   ```bash
+   uvicorn app:app --host 0.0.0.0 --port 8000 --reload
+   ```
+
+2. Start the Frontend:
+   ```bash
+   cd react-frontend
+   npm start
+   ```
+
+Frontend at `http://localhost:3000`, Backend API at `http://localhost:8000`
 
 ## Usage
 
@@ -111,34 +120,24 @@ The frontend will be available at `http://localhost:3000`
 
 ## Docker Deployment
 
-To run the entire application with Docker Compose:
+To run the entire application with Docker:
 
-1. Ensure Docker and Docker Compose are installed
-2. From the root directory:
-   ```bash
-   docker-compose up --build
-   ```
+```bash
+docker build -t sam-app .
+docker run -p 8000:8000 sam-app
+```
 
-The application will be available at:
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:8000
+The application will be available at `http://localhost:8000`
 
-### Manual Docker Build
+### Docker Compose (Separate Services)
 
-To build and run individually:
+For development with separate services:
 
-1. Backend:
-   ```bash
-   docker build -t sam-backend .
-   docker run -p 8000:8000 sam-backend
-   ```
+```bash
+docker-compose up --build
+```
 
-2. Frontend:
-   ```bash
-   cd react-frontend
-   docker build -t sam-frontend .
-   docker run -p 3000:3000 sam-frontend
-   ```
+Frontend at `http://localhost:3000`, Backend at `http://localhost:8000`
 
 ## Contributing
 
